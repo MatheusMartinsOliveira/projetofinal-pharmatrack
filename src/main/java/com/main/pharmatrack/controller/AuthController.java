@@ -10,25 +10,29 @@ import com.main.pharmatrack.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
 
 /**
  *
  * @author farma
  */
 @RestController
+@RequestMapping("/api/autenticar")
 public class AuthController {
-    @Autowired UsuarioService service;
-    
-    @PostMapping("/registrar")
+
+    @Autowired
+    private UsuarioService service;
+
+    @PostMapping("/registro")
     public String registrar(@RequestBody UsuarioDTO user) {
         service.cadastrarUsuario(user);
-        return "Usuário cadastrado com sucesso!";
+        return "Cadastro Feito com sucesso!";
     }
-    @PostMapping("/")
+
+    @PostMapping("/login")
     public String login(@RequestBody UserRequestDTO user) {
-        service.login(user);
-        return "Usuario logado!";
+        return service.login(user);
     }
-    
 }

@@ -18,31 +18,45 @@ import org.springframework.web.server.ResponseStatusException;
  */
 @Service
 public class UsuarioService {
-    
-    @Autowired UsuarioRepository repo;
-    
+
+    @Autowired
+    UsuarioRepository repo;
+    @Autowired
+    TokenService tokenService;
+
     public void cadastrarUsuario(UsuarioDTO user) {
-        if(user.getNome().equals("")){
-            throw new ResponseStatusException(HttpStatusCode.valueOf(400), "Erro: Campo nome não pode ser vazio!");
+        String mensagem = "";
+        if (user.getNome().equals("")) {
+            mensagem = "Erro: Campo nome não pode ser vazio!";
         }
-        if(user.getEmail().equals("")){
-            throw new ResponseStatusException(HttpStatusCode.valueOf(400), "Erro: Campo email não pode ser vazio!");
+        if (user.getEmail().equals("")) {
+            mensagem = "Erro: Campo email não pode ser vazio!";
         }
-        if(user.getSenha().equals("")){
-            throw new ResponseStatusException(HttpStatusCode.valueOf(400), "Erro: Campo senha não pode ser vazio!");
+        if (user.getSenha().equals("")) {
+            mensagem = "Erro: Campo senha não pode ser vazio!";
         }
-        
+        if (user.getRole() == null || user.getRole().isEmpty()) {
+            user.setRole("Cliente");
+        }
+        if(!mensagem.equals("")) {
+            throw new ResponseStatusException(HttpStatusCode.valueOf(400), mensagem);
+        }
         repo.cadastrarUsuario(user);
     }
-    
-    public void login(UserRequestDTO user) {
-        if(user.getEmail().isEmpty()) {
-            throw new ResponseStatusException(HttpStatusCode.valueOf(400), "Erro: Campo email vazio!");
+
+    public String login(UserRequestDTO user) {
+        String mensagem = "";
+        if (user.getEmail() == null || user.getEmail().isEmpty()) {
+            mensagem = "Erro: Campo email vazio!";
         }
-        if (user.getSenha().isEmpty()) {
-            throw new ResponseStatusException(HttpStatusCode.valueOf(400), "Erro: Campo senha vazio!");
+        if (user.getSenha() == null || user.getSenha().isEmpty()) {
+            mensagem = "Erro: Campo senha vazio!";
         }
-        repo.login(user.getEmail(), user.getSenha());
         
+        if(!mensagem.equals("")) {
+            throw new ResponseStatusException(HttpStatusCode.valueOf(400), mensagem);
+        }
+        UsuarioDTO dadosLogado = repo.login(user.getEmail(), user.getSenha());
+        return tokenService.gerarToken(dadosLogado);
     }
 }

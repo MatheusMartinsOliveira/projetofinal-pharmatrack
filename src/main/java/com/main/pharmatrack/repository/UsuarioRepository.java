@@ -11,12 +11,14 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import org.springframework.stereotype.Repository;
 
 
 /**
  *
  * @author farma
  */
+@Repository
 public class UsuarioRepository {
     public void cadastrarUsuario(UsuarioDTO usuario) {
         try {
@@ -35,22 +37,28 @@ public class UsuarioRepository {
             e.printStackTrace();
         }
     }
-    
-    public UserRequestDTO login(String email, String senha) {
-        UserRequestDTO credenciais = new UserRequestDTO();
-        
+
+        public UsuarioDTO login(String email, String senha) {
+        UsuarioDTO user = new UsuarioDTO();
         try {
             Connection conn = Conexao.conectar();
             PreparedStatement stmt = null;
             ResultSet rs = null;
             
-            stmt = conn.prepareStatement("select * from tb_usuario where email = ? and senha = ?");
+            stmt = conn.prepareStatement("select * from usuario where usuarios.email = ? and usuarios.senha = ?");
             stmt.setString(1, email);
             stmt.setString(2, senha);
-            stmt.executeQuery();
-        } catch(SQLException e){
+
+            rs = stmt.executeQuery();
+            if(rs.next()) {
+                user.setId(rs.getInt("id"));
+                user.setEmail(rs.getString("email"));
+                user.setNome(rs.getString("nome"));
+                user.setRole(rs.getString("role"));
+            }
+        } catch(SQLException e) {
             e.printStackTrace();
-        } return credenciais;
-    }
+    } return user; 
+}
     
 }

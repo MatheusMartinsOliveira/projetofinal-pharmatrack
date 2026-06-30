@@ -12,7 +12,7 @@ package com.main.pharmatrack.model;
 
 public class UsuarioDTO {
     
-    private int id;
+    private Integer id;
     private String nome;
     private String email;
     private String senha;
@@ -21,7 +21,7 @@ public class UsuarioDTO {
     public UsuarioDTO() {
     }
 
-    public UsuarioDTO(int id, String nome, String email, String senha, String role) {
+    public UsuarioDTO(Integer id, String nome, String email, String senha, String role) {
         this.id = id;
         this.nome = nome;
         this.email = email;
@@ -29,11 +29,11 @@ public class UsuarioDTO {
         this.role = role;
     }
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
@@ -69,7 +69,6 @@ public class UsuarioDTO {
         this.role = role;
     }
 
-    
     
     
 }
