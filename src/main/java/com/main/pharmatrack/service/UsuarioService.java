@@ -38,7 +38,7 @@ public class UsuarioService {
         if (user.getRole() == null || user.getRole().isEmpty()) {
             user.setRole("Cliente");
         }
-        if(!mensagem.equals("")) {
+        if (!mensagem.equals("")) {
             throw new ResponseStatusException(HttpStatusCode.valueOf(400), mensagem);
         }
         repo.cadastrarUsuario(user);
@@ -52,11 +52,17 @@ public class UsuarioService {
         if (user.getSenha() == null || user.getSenha().isEmpty()) {
             mensagem = "Erro: Campo senha vazio!";
         }
-        
-        if(!mensagem.equals("")) {
+
+        if (!mensagem.equals("")) {
             throw new ResponseStatusException(HttpStatusCode.valueOf(400), mensagem);
         }
         UsuarioDTO dadosLogado = repo.login(user.getEmail(), user.getSenha());
+        if (dadosLogado == null) {
+            throw new ResponseStatusException(
+                    HttpStatusCode.valueOf(401),
+                    "Email ou senha inválidos"
+            );
+        }
         return tokenService.gerarToken(dadosLogado);
     }
 }

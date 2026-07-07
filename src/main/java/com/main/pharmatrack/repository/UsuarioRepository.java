@@ -7,12 +7,14 @@ package com.main.pharmatrack.repository;
 import com.main.pharmatrack.model.Conexao;
 import com.main.pharmatrack.model.UserRequestDTO;
 import com.main.pharmatrack.model.UsuarioDTO;
+import com.main.pharmatrack.util.SenhaUtil;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Repository;
-
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  *
@@ -20,45 +22,55 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public class UsuarioRepository {
+
     public void cadastrarUsuario(UsuarioDTO usuario) {
         try {
             Connection conn = Conexao.conectar();
             PreparedStatement stmt = null;
-            
+            String senhaHasheada = SenhaUtil.gerarHash(usuario.getSenha());
+
             stmt = conn.prepareStatement("insert into tb_usuario (nome, email, senha, role) values (?, ?, ?, ?)");
             stmt.setString(1, usuario.getNome());
             stmt.setString(2, usuario.getEmail());
-            stmt.setString(3, usuario.getSenha());
+            stmt.setString(3, senhaHasheada);
             stmt.setString(4, usuario.getRole());
-            
+
             stmt.executeUpdate();
-            
-        } catch(SQLException e) {
+
+        } catch (SQLException e) {
             e.printStackTrace();
         }
     }
 
-        public UsuarioDTO login(String email, String senha) {
-        UsuarioDTO user = new UsuarioDTO();
+    public UsuarioDTO login(String email, String senha) {
         try {
             Connection conn = Conexao.conectar();
             PreparedStatement stmt = null;
-            ResultSet rs = null;
-            
-            stmt = conn.prepareStatement("select * from usuario where usuarios.email = ? and usuarios.senha = ?");
-            stmt.setString(1, email);
-            stmt.setString(2, senha);
+            stmt = conn.prepareStatement("select * from tb_usuario where email = ?");
 
-            rs = stmt.executeQuery();
-            if(rs.next()) {
-                user.setId(rs.getInt("id"));
-                user.setEmail(rs.getString("email"));
-                user.setNome(rs.getString("nome"));
-                user.setRole(rs.getString("role"));
+            stmt.setString(1, email);
+
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                String hashBanco = rs.getString("senha");
+                if (SenhaUtil.verificarSenha(senha, hashBanco)) {
+                    UsuarioDTO user = new UsuarioDTO();
+                    user.setId(rs.getInt("id"));
+                    user.setEmail(rs.getString("email"));
+                    user.setNome(rs.getString("nome"));
+                    user.setRole(rs.getString("role"));
+                    return user;
+                } else {
+                    throw new ResponseStatusException(HttpStatusCode.valueOf(401), "Email ou senha incorretos!");
+                }
             }
-        } catch(SQLException e) {
+
+        } catch (SQLException e) {
             e.printStackTrace();
-    } return user; 
-}
-    
+            return null;
+        }
+        throw new ResponseStatusException(HttpStatusCode.valueOf(401), "Email ou senha incorretos!");
+    }
+
 }

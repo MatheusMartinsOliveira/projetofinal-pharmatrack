@@ -36,5 +36,4 @@ public class UserRequestDTO {
         this.senha = senha;
     }
     
-    
 }

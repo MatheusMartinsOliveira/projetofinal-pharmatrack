@@ -28,7 +28,7 @@ public class AuthController {
     @PostMapping("/registro")
     public String registrar(@RequestBody UsuarioDTO user) {
         service.cadastrarUsuario(user);
-        return "Cadastro Feito com sucesso!";
+        return "redirect:/login";
     }
 
     @PostMapping("/login")
