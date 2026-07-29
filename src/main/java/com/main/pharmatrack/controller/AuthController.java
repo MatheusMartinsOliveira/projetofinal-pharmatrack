@@ -5,9 +5,12 @@
 package com.main.pharmatrack.controller;
 
 import com.main.pharmatrack.model.UserRequestDTO;
+import com.main.pharmatrack.model.UserResponseDTO;
 import com.main.pharmatrack.model.UsuarioDTO;
 import com.main.pharmatrack.service.UsuarioService;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,7 +35,12 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody UserRequestDTO user) {
+    public UserResponseDTO login(@RequestBody UserRequestDTO user) {
         return service.login(user);
+    }
+    
+    @GetMapping("/entregadores")
+    public List<UsuarioDTO> buscarEntregador() {
+        return service.buscarEntregador();
     }
 }

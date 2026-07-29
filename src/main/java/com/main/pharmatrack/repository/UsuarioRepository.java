@@ -4,14 +4,14 @@
  */
 package com.main.pharmatrack.repository;
 
-import com.main.pharmatrack.model.Conexao;
-import com.main.pharmatrack.model.UserRequestDTO;
 import com.main.pharmatrack.model.UsuarioDTO;
 import com.main.pharmatrack.util.SenhaUtil;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Repository;
 import org.springframework.web.server.ResponseStatusException;
@@ -72,5 +72,47 @@ public class UsuarioRepository {
         }
         throw new ResponseStatusException(HttpStatusCode.valueOf(401), "Email ou senha incorretos!");
     }
-
+    
+    public UsuarioDTO buscarPeloId(Integer idUsuario) {
+        try (Connection conn = Conexao.conectar(); PreparedStatement stmt = conn.prepareStatement("select * from tb_usuario where id = ?");) {
+            stmt.setInt(1, idUsuario);
+            try (ResultSet rs = stmt.executeQuery();) {
+                if (rs.next()) {
+                    UsuarioDTO user = new UsuarioDTO();
+                    user.setId(rs.getInt("id"));
+                    user.setNome(rs.getString("nome"));
+                    user.setEmail(rs.getString("email"));
+                    user.setSenha(rs.getString("senha"));
+                    user.setRole(rs.getString("role"));
+                    return user;
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+        throw new ResponseStatusException(HttpStatusCode.valueOf(404), "Usuário não encontrado!");
+    }
+    
+    public List<UsuarioDTO> buscarEntregador() {
+        List<UsuarioDTO> lista = new ArrayList();
+        try (Connection conn = Conexao.conectar(); PreparedStatement stmt = conn.prepareStatement("select * from tb_usuario where role = ?");) {
+            stmt.setString(1, "ENTREGADOR");
+            try (ResultSet rs = stmt.executeQuery();) {
+                while (rs.next()) {
+                    UsuarioDTO user = new UsuarioDTO();
+                    user.setId(rs.getInt("id"));
+                    user.setNome(rs.getString("nome"));
+                    user.setEmail(rs.getString("email"));
+                    user.setSenha(rs.getString("senha"));
+                    user.setRole(rs.getString("role"));
+                    lista.add(user);
+                }
+                return lista;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
 }
