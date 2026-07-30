@@ -70,6 +70,7 @@ public class UsuarioService {
             );
         }
         UserResponseDTO userResponse = new UserResponseDTO();
+        userResponse.setIdUsuario(dadosLogado.getId());
         userResponse.setNome(dadosLogado.getNome());
         userResponse.setToken(tokenService.gerarToken(dadosLogado));
         userResponse.setRole(dadosLogado.getRole());

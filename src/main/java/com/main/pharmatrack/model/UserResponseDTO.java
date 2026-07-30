@@ -9,6 +9,7 @@ package com.main.pharmatrack.model;
  * @author farma
  */
 public class UserResponseDTO {
+    private Integer idUsuario;
     private String nome;
     private String token;
     private String role;
@@ -16,10 +17,19 @@ public class UserResponseDTO {
     public UserResponseDTO() {
     }
 
-    public UserResponseDTO(String nome, String token, String role) {
+    public UserResponseDTO(Integer idUsuario, String nome, String token, String role) {
+        this.idUsuario = idUsuario;
         this.nome = nome;
         this.token = token;
         this.role = role;
+    }
+
+    public Integer getIdUsuario() {
+        return idUsuario;
+    }
+
+    public void setIdUsuario(Integer idUsuario) {
+        this.idUsuario = idUsuario;
     }
 
     public String getNome() {
@@ -45,6 +55,6 @@ public class UserResponseDTO {
     public void setRole(String role) {
         this.role = role;
     }
-    
+
     
 }

@@ -172,4 +172,20 @@ public class EncomendaRepository {
             return null;
         }
     }
+        public EncomendaDTO atualizarStatusDaEncomenda(Integer idEncomenda, String novoStatus) {
+        try (Connection conn = Conexao.conectar(); PreparedStatement stmt = conn.prepareStatement("update tb_encomenda set status = ? where id = ?");) {
+            stmt.setString(1, novoStatus);
+            stmt.setInt(2, idEncomenda);
+            int linhasAfetadas = stmt.executeUpdate();
+            if (linhasAfetadas == 0) {
+                throw new ResponseStatusException(HttpStatusCode.valueOf(500), "Erro ao alterar o dado, tente novamente!");
+            }
+            EncomendaDTO encomendaAtualizada = buscarPeloId(idEncomenda);
+            return encomendaAtualizada;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
 }

@@ -5,6 +5,7 @@
 package com.main.pharmatrack.controller;
 
 import com.main.pharmatrack.model.AtribuirEntregadorRequestDTO;
+import com.main.pharmatrack.model.AtualizarStatusRequestDTO;
 import com.main.pharmatrack.model.CadastroEncomendaRequestDTO;
 import com.main.pharmatrack.model.EncomendaDTO;
 import com.main.pharmatrack.model.RastreioResponseDTO;
@@ -54,5 +55,10 @@ public class EncomendaController {
     @GetMapping("/encomendasentregadores")
     public List<EncomendaDTO> buscarEncomendasPorEntregador(@RequestParam("id") Integer idEntregador) {
         return encomendaService.buscarEncomendaPorEntregador(idEntregador);
+    }
+    @PutMapping("/atualizarstatus")
+    public EncomendaDTO atualizarStatusDaEncomenda(@RequestBody AtualizarStatusRequestDTO dados) {
+        EncomendaDTO encomenda = encomendaService.atualizarStatusDaEncomenda(dados.getIdEncomenda(), dados.getNovoStatus(), dados.getLocal(), dados.getIdEntregador());
+        return encomenda;
     }
 }

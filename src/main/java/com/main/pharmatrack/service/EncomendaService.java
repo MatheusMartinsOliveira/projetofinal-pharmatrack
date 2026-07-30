@@ -104,4 +104,25 @@ public class EncomendaService {
         List<EncomendaDTO> encomenda = encomendaRepository.buscarEncomendasPorEntregador(idEntregador);
         return encomenda;
     }
+        public EncomendaDTO atualizarStatusDaEncomenda(Integer idEncomenda, String novoStatus, String local, Integer idEntregador) {
+            if(idEncomenda == null) {
+                throw new ResponseStatusException(HttpStatusCode.valueOf(400), "Encomenda inválida, tente novamente!");
+            }
+            if(idEntregador == null) {
+                throw new ResponseStatusException(HttpStatusCode.valueOf(400), "Entregador inválido, tente novamente!");
+            }
+            if(novoStatus == null || novoStatus.equals("")) {
+                throw new ResponseStatusException(HttpStatusCode.valueOf(400), "O novo status da encomenda deve ser preenchido! tente novamente!");
+            }
+            if(local == null || local.equals("")) {
+                throw new ResponseStatusException(HttpStatusCode.valueOf(400), "O local da encomenda deve ser preenchdio! tente novamente!");
+            }
+            EncomendaDTO encomenda = encomendaRepository.buscarPeloId(idEncomenda);
+            if(!encomenda.getIdEntregador().equals(idEntregador)) {
+                throw new ResponseStatusException(HttpStatusCode.valueOf(403), "Essa encomenda não pertence a você, tente novamente!");
+            }
+            EncomendaDTO statusAtualizado = encomendaRepository.atualizarStatusDaEncomenda(idEncomenda, novoStatus);
+            historicoEncomendaRepository.cadastrarHistorico(idEncomenda, novoStatus, local);
+            return statusAtualizado;
+        }
 }
