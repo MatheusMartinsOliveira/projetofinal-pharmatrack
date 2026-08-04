@@ -13,13 +13,15 @@ import java.util.List;
 public class RastreioResponseDTO {
     private EncomendaDTO encomenda;
     private List<HistoricoEncomendaDTO> historico;
+    private MedicamentoDTO medicamento;
 
     public RastreioResponseDTO() {
     }
 
-    public RastreioResponseDTO(EncomendaDTO encomenda, List<HistoricoEncomendaDTO> historico) {
+    public RastreioResponseDTO(EncomendaDTO encomenda, List<HistoricoEncomendaDTO> historico, MedicamentoDTO medicamento) {
         this.encomenda = encomenda;
         this.historico = historico;
+        this.medicamento = medicamento;
     }
 
     public EncomendaDTO getEncomenda() {
@@ -37,6 +39,14 @@ public class RastreioResponseDTO {
     public void setHistorico(List<HistoricoEncomendaDTO> historico) {
         this.historico = historico;
     }
-    
+
+    public MedicamentoDTO getMedicamento() {
+        return medicamento;
+    }
+
+    public void setMedicamento(MedicamentoDTO medicamento) {
+        this.medicamento = medicamento;
+    }
+
     
 }

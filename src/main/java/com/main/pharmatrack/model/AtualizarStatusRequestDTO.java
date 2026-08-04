@@ -13,15 +13,17 @@ public class AtualizarStatusRequestDTO {
     private String novoStatus;
     private String local;
     private Integer idEntregador;
-
+    private String codigoPin;
+    
     public AtualizarStatusRequestDTO() {
     }
 
-    public AtualizarStatusRequestDTO(Integer idEncomenda, String novoStatus, String local, Integer idEntregador) {
+    public AtualizarStatusRequestDTO(Integer idEncomenda, String novoStatus, String local, Integer idEntregador, String codigoPin) {
         this.idEncomenda = idEncomenda;
         this.novoStatus = novoStatus;
         this.local = local;
         this.idEntregador = idEntregador;
+        this.codigoPin = codigoPin;
     }
 
     public Integer getIdEncomenda() {
@@ -54,6 +56,14 @@ public class AtualizarStatusRequestDTO {
 
     public void setIdEntregador(Integer idEntregador) {
         this.idEntregador = idEntregador;
+    }
+
+    public String getCodigoPin() {
+        return codigoPin;
+    }
+
+    public void setCodigoPin(String codigoPin) {
+        this.codigoPin = codigoPin;
     }
     
     

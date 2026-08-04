@@ -39,4 +39,17 @@ public class EmailService {
                 .retrieve()
                 .body(String.class);
     }
+    public void enviarEmailPin(String destinatario, String codigoPin) {
+        EmailRequestDTO email = new EmailRequestDTO();
+        email.setFrom("onboarding@resend.dev");
+        email.setTo(destinatario);
+        email.setSubject("Seu pedido está chegando!");
+        email.setHtml("<p>Seu código PIN de confirmação de entrega é: " + codigoPin + "</p>");
+        restClient.post()
+                .uri("/emails")
+                .header("Authorization", "Bearer " + resendApiKey)
+                .body(email)
+                .retrieve()
+                .body(String.class);
+    }
 }
