@@ -122,7 +122,7 @@ public class EncomendaRepository {
     }
 
     public EncomendaDTO atribuirEntregador(Integer idEncomenda, Integer idEntregador) {
-        try (Connection conn = Conexao.conectar(); PreparedStatement stmt = conn.prepareStatement("update tb_encomenda set entregador_id = ? where id = ?");) {
+        try (Connection conn = Conexao.conectar(); PreparedStatement stmt = conn.prepareStatement("update tb_encomenda set entregador_id = ? where id = ?")) {
             stmt.setInt(1, idEntregador);
             stmt.setInt(2, idEncomenda);
             int linhasAfetadas = stmt.executeUpdate();
@@ -131,7 +131,7 @@ public class EncomendaRepository {
             }
             EncomendaDTO encomendaAtualizada = buscarPeloId(idEncomenda);
             return encomendaAtualizada;
-
+            
         } catch (SQLException e) {
             e.printStackTrace();
             return null;

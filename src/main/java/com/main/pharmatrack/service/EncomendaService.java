@@ -37,7 +37,7 @@ public class EncomendaService {
 
     @Autowired
     private UsuarioRepository userRepository;
-    
+
     @Autowired
     private MedicamentoService medicamentoService;
 
@@ -72,7 +72,7 @@ public class EncomendaService {
             novaEncomenda = encomendaRepository.cadastrarEncomenda(emailCliente);
             novoMedicamento = medicamentoService.cadastrarMedicamento(novaEncomenda.getId(), nomeMedicamento, quantidade);
             emailService.enviarEmail(emailCliente, novaEncomenda.getCodigoRastreio());
-            if(novoMedicamento == null) {
+            if (novoMedicamento == null) {
                 throw new RuntimeException("Erro ao cadastrar o medicamento");
             }
             return novaEncomenda;
@@ -127,13 +127,17 @@ public class EncomendaService {
         if (novoStatus == null || novoStatus.equals("")) {
             throw new ResponseStatusException(HttpStatusCode.valueOf(400), "O novo status da encomenda deve ser preenchido! tente novamente!");
         }
-        if (local == null || local.equals("")) {
+        if ((local == null || local.equals("")) && !novoStatus.equals("ENTREGUE")) {
             throw new ResponseStatusException(HttpStatusCode.valueOf(400), "O local da encomenda deve ser preenchido! tente novamente!");
         }
 
         EncomendaDTO encomenda = encomendaRepository.buscarPeloId(idEncomenda);
         if (!encomenda.getIdEntregador().equals(idEntregador)) {
             throw new ResponseStatusException(HttpStatusCode.valueOf(403), "Essa encomenda não pertence a você, tente novamente!");
+        }
+        List<String> sequencia = List.of("EM SEPARAÇÃO", "EM TRANSFERÊNCIA", "EM ROTA DE ENTREGA", "ENTREGUE");
+        if (sequencia.indexOf(novoStatus) != sequencia.indexOf(encomenda.getStatus()) + 1) {
+            throw new ResponseStatusException(HttpStatusCode.valueOf(400), "Transição de status inválida! Siga a ordem correta.");
         }
 
         if (novoStatus.equals("EM ROTA DE ENTREGA")) {
@@ -171,6 +175,7 @@ public class EncomendaService {
             return statusAtualizado;
         }
     }
+
     public List<EncomendaDTO> buscarTodas() {
         return encomendaRepository.buscarTodas();
     }
