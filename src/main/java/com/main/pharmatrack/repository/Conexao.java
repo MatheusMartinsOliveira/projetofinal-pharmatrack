@@ -13,9 +13,9 @@ import java.sql.SQLException;
  * @author farma
  */
 public class Conexao {
-    private static final String url = "jdbc:mysql://localhost:3306/pharmatrack";
-    private static final String user = "root";
-    private static final String senha = "caca010109";
+    private static final String url = System.getenv("DB_URL");
+    private static final String user = System.getenv("DB_USER");
+    private static final String senha = System.getenv("DB_PASSWORD");
     private static Connection conn = null;
 
     public Conexao() {

@@ -1,0 +1,15 @@
+spring.application.name=pharmatrack
+server.port=8080
+
+# Segredo usado para assinar/validar os tokens JWT
+api.security.token.secret=${API_SECURITY_SECRET}
+
+# Chave de API do Resend, para envio de e-mails
+resend.api.key=${RESEND_API_KEY}
+
+# Variáveis de ambiente necessárias (definir no sistema operacional):
+# API_SECURITY_SECRET  -> chave secreta usada para gerar/validar o JWT
+# RESEND_API_KEY        -> chave de API da conta Resend
+# DB_URL                -> URL de conexão JDBC com o MySQL (ex: jdbc:mysql://localhost:3306/pharmatrack)
+# DB_USER                -> usuário do banco de dados
+# DB_PASSWORD             -> senha do banco de dados
