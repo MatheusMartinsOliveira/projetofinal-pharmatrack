@@ -135,6 +135,7 @@ public class EncomendaService {
         if (!encomenda.getIdEntregador().equals(idEntregador)) {
             throw new ResponseStatusException(HttpStatusCode.valueOf(403), "Essa encomenda não pertence a você, tente novamente!");
         }
+
         List<String> sequencia = List.of("EM SEPARAÇÃO", "EM TRANSFERÊNCIA", "EM ROTA DE ENTREGA", "ENTREGUE");
         if (sequencia.indexOf(novoStatus) != sequencia.indexOf(encomenda.getStatus()) + 1) {
             throw new ResponseStatusException(HttpStatusCode.valueOf(400), "Transição de status inválida! Siga a ordem correta.");
@@ -144,7 +145,6 @@ public class EncomendaService {
             String pin = GeradorDeCodigosUtil.gerarCodigoPin();
             encomendaRepository.salvarPin(idEncomenda, pin);
             emailService.enviarEmailPin(encomenda.getEmailCliente(), pin);
-
             EncomendaDTO statusAtualizado = encomendaRepository.atualizarStatusDaEncomenda(idEncomenda, novoStatus);
             historicoEncomendaRepository.cadastrarHistorico(idEncomenda, novoStatus, local);
             return statusAtualizado;
@@ -158,14 +158,19 @@ public class EncomendaService {
                 EncomendaDTO statusAtualizado = encomendaRepository.atualizarStatusDaEncomenda(idEncomenda, novoStatus);
                 historicoEncomendaRepository.cadastrarHistorico(idEncomenda, novoStatus, local);
                 return statusAtualizado;
+
             } else {
                 EncomendaDTO encomendaComTentativaNova = encomendaRepository.incrementarTentativasPin(idEncomenda);
+
                 if (encomendaComTentativaNova.getTentativasPin() >= 3) {
                     EncomendaDTO statusAtualizado = encomendaRepository.atualizarStatusDaEncomenda(idEncomenda, "ENTREGA RETIDA");
                     historicoEncomendaRepository.cadastrarHistorico(idEncomenda, "ENTREGA RETIDA", local);
                     throw new ResponseStatusException(HttpStatusCode.valueOf(400), "Limite de tentativas de PIN esgotadas, entrega retida!");
                 } else {
-                    throw new ResponseStatusException(HttpStatusCode.valueOf(400), "Código PIN inválido, tente novamente!");
+                    String novoPin = GeradorDeCodigosUtil.gerarCodigoPin();
+                    encomendaRepository.salvarPin(idEncomenda, novoPin);
+                    emailService.enviarEmailPin(encomenda.getEmailCliente(), novoPin);
+                    throw new ResponseStatusException(HttpStatusCode.valueOf(400), "Código PIN inválido, um novo código foi enviado para o cliente. Tente novamente!");
                 }
             }
 

@@ -8,7 +8,6 @@ import com.main.pharmatrack.model.AtribuirEntregadorRequestDTO;
 import com.main.pharmatrack.model.AtualizarStatusRequestDTO;
 import com.main.pharmatrack.model.CadastroEncomendaRequestDTO;
 import com.main.pharmatrack.model.EncomendaDTO;
-import com.main.pharmatrack.model.MedicamentoDTO;
 import com.main.pharmatrack.model.RastreioResponseDTO;
 import com.main.pharmatrack.service.EncomendaService;
 import com.main.pharmatrack.service.MedicamentoService;
